@@ -113,7 +113,11 @@ def chunk_text(text: str, size: int, overlap: int) -> list:
     Проверить себя: chunk_text('абвгд'*100, 200, 50) -> 4 куска
     длиной 200, 200, 200 и 50 символов.
     """
-    return [text]
+    if size <= 0 or overlap < 0 or overlap >= size:
+        raise ValueError("Require size > 0 and 0 <= overlap < size")
+    step = size - overlap
+    return [text[start:start + size] for start in range(0, len(text), step)
+            if text[start:start + size].strip()]
 
 
 # ====================================================================
