@@ -1,0 +1,65 @@
+
+====================================================================================
+МОДЕЛЬ: all-MiniLM-L6-v2
+====================================================================================
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+<project>\.venv\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in <user-home>\.cache\huggingface\hub\models--sentence-transformers--all-MiniLM-L6-v2. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+
+  Пары, которые ДОЛЖНЫ быть близки:
+    0.711   Конвейер КМ-101 остановился, лента <-> Транспортёрная лента встала из-за 
+    0.700   С какой периодичностью проводить Т <-> Регламент технического обслуживани
+    0.739   Температура подшипника насоса силь <-> Произошёл перегрев опоры вала насо
+
+  Пары, которые ДОЛЖНЫ быть далеки:
+    0.616   Прошу выдать доступ к системе учёт <-> Насос НМ-205 подтекает, нужен ремо
+    0.721   Конвейер КМ-101 остановился        <-> Как оформить отпуск в отделе кадро
+    0.591   Неисправность частотного преобразо <-> График ежегодных отпусков сотрудни
+
+  Худшая близкая пара : 0.700
+  Лучшая далёкая пара : 0.721
+  ЗАЗОР               : -0.021
+  ВЕРДИКТ: модель НЕ отделяет смысл от шума. Поиск на ней работать не будет.
+
+  Ложные совпадения (общие слова, разный смысл):
+    0.650   Высокое давление в гидросистеме пр <-> Высокое давление в коллективе и те
+    0.936   Мышь не работает на рабочем месте  <-> Мышь обнаружена на рабочем месте о  <- модель попалась
+
+====================================================================================
+МОДЕЛЬ: paraphrase-multilingual-MiniLM-L12-v2
+====================================================================================
+<project>\.venv\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in <user-home>\.cache\huggingface\hub\models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+
+  Пары, которые ДОЛЖНЫ быть близки:
+    0.644   Конвейер КМ-101 остановился, лента <-> Транспортёрная лента встала из-за 
+    0.639   С какой периодичностью проводить Т <-> Регламент технического обслуживани
+    0.594   Температура подшипника насоса силь <-> Произошёл перегрев опоры вала насо
+
+  Пары, которые ДОЛЖНЫ быть далеки:
+    0.019   Прошу выдать доступ к системе учёт <-> Насос НМ-205 подтекает, нужен ремо
+    0.045   Конвейер КМ-101 остановился        <-> Как оформить отпуск в отделе кадро
+    -0.004   Неисправность частотного преобразо <-> График ежегодных отпусков сотрудни
+
+  Худшая близкая пара : 0.594
+  Лучшая далёкая пара : 0.045
+  ЗАЗОР               : +0.549
+  ВЕРДИКТ: модель уверенно различает смысл. На такой можно строить поиск.
+
+  Ложные совпадения (общие слова, разный смысл):
+    0.419   Высокое давление в гидросистеме пр <-> Высокое давление в коллективе и те
+    0.697   Мышь не работает на рабочем месте  <-> Мышь обнаружена на рабочем месте о  <- модель попалась
+
+====================================================================================
+ИТОГ
+====================================================================================
+  all-MiniLM-L6-v2                         зазор -0.021
+  paraphrase-multilingual-MiniLM-L12-v2    зазор +0.549
+
+  Обе модели одного размера и обе работают локально без GPU.
+  Разница только в том, на каких языках их обучали.
+
+  Ложные совпадения ловятся ОБЕИМИ моделями: общие слова обманывают
+  даже хорошую модель. Это предел метода, а не дефект конкретной модели.
